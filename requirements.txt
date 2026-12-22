@@ -1,0 +1,11 @@
+numpy>=2.0
+pandas>=2.2
+xarray>=2024.6
+netCDF4>=1.7
+omfiles>=1.2
+requests>=2.32
+PyYAML>=6.0
+pyproj>=3.6
+shapely>=2.0
+psycopg[binary]>=3.2
+pytest>=8.0

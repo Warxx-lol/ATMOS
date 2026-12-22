@@ -1,0 +1,64 @@
+# ATMOS regional configuration. Findings behind these choices: docs/DATA_SOURCES.md
+region:
+  name: Eastern Slovakia
+  boundary: config/boundaries/eastern_slovakia.geojson   # Košice + Prešov regions
+  # Acquisition window (degrees). Extends past the regions so that upstream
+  # weather and interpolation at the border have data.
+  bbox: {west: 19.7, east: 22.7, south: 48.2, north: 49.6}
+
+grid:
+  crs: EPSG:32634      # UTM 34N: equal metric spacing for gradients and radar motion
+  spacing_m: 2500      # close to the finest source model covering the area (2.325 km)
+  margin_m: 10000
+
+forecast:
+  horizon_hours: 72
+
+# Model runs read from the public bucket https://openmeteo.s3.amazonaws.com
+# geometry: how to turn array indices into coordinates (acquisition/geometry.py)
+models:
+  chmi_aladin_central_europe_2km:
+    label: "ALADIN 2.3 km (CHMI, not SHMU)"
+    geometry: lcc
+    resolution_km: 2.325
+    variables: [temperature_2m, dew_point_2m, relative_humidity_2m, pressure_msl, cloud_cover,
+                precipitation, snowfall_water_equivalent, wind_speed_10m, wind_direction_10m,
+                wind_gusts_10m, cape, visibility, shortwave_radiation,
+                wind_u_component_850hPa, wind_v_component_850hPa,
+                wind_u_component_500hPa, wind_v_component_500hPa]
+  dwd_icon_eu_native:
+    label: "ICON-EU native (DWD)"
+    geometry: unstructured
+    resolution_km: 6.5
+    variables: [temperature_2m, relative_humidity_2m, pressure_msl, cloud_cover, precipitation,
+                snowfall_water_equivalent, wind_u_component_10m, wind_v_component_10m,
+                wind_gusts_10m, cape, convective_inhibition, direct_radiation, diffuse_radiation,
+                wind_u_component_850hPa, wind_v_component_850hPa,
+                wind_u_component_500hPa, wind_v_component_500hPa]
+  ecmwf_ifs:
+    label: "IFS HRES O1280 (ECMWF)"
+    geometry: o1280
+    resolution_km: 9
+    units: {pressure_msl: Pa}   # the other models are in hPa
+    variables: [temperature_2m, dew_point_2m, pressure_msl, cloud_cover, precipitation,
+                snowfall_water_equivalent, wind_u_component_10m, wind_v_component_10m,
+                wind_gusts_10m, cape, convective_inhibition, visibility, shortwave_radiation]
+  ncep_gfs013:
+    label: "GFS 0.13 deg (NOAA)"
+    geometry: gfs013
+    resolution_km: 13
+    variables: [temperature_2m, relative_humidity_2m, cloud_cover, precipitation,
+                snowfall_water_equivalent, wind_u_component_10m, wind_v_component_10m,
+                shortwave_radiation]
+
+# WMO stations with verified records in NOAA Global Hourly (ISD).
+stations:
+  - {id: "11968", name: Košice airport,        lat: 48.667, lon: 21.217, elevation: 231}
+  - {id: "11955", name: Prešov,                lat: 49.033, lon: 21.317, elevation: 324}
+  - {id: "11978", name: Milhostov (Trebišov),  lat: 48.667, lon: 21.733, elevation: 106}
+  - {id: "11993", name: Kamenica nad Cirochou (Humenné), lat: 48.933, lon: 22.000, elevation: 178}
+  - {id: "11976", name: Stropkov-Tisinec,      lat: 49.217, lon: 21.650, elevation: 217}
+  - {id: "11958", name: Kojšovská hoľa,        lat: 48.783, lon: 20.983, elevation: 1246}
+  - {id: "11952", name: Poprad-Gánovce,        lat: 49.033, lon: 20.317, elevation: 703}
+  - {id: "11933", name: Štrbské Pleso,         lat: 49.117, lon: 20.083, elevation: 1356}
+  - {id: "11930", name: Lomnický štít,         lat: 49.200, lon: 20.217, elevation: 2635}
