@@ -9,3 +9,5 @@ pyproj>=3.6
 shapely>=2.0
 psycopg[binary]>=3.2
 pytest>=8.0
+eccodes>=2.39
+h5py>=3.11

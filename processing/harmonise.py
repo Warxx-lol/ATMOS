@@ -31,17 +31,17 @@ def harmonise(data):
     out = data.rename({k: v for k, v in RENAME.items() if k in data})
     if "pressure_msl" in out and out["pressure_msl"].attrs["units"] == "Pa":
         out["pressure_msl"] = out["pressure_msl"] / 100
-    if "wind_u" in out:
+    if "wind_u" in out:  # otherwise the source gives speed and direction
         out["wind_speed"] = np.hypot(out["wind_u"], out["wind_v"])
         out["wind_direction"] = np.degrees(np.arctan2(-out["wind_u"], -out["wind_v"])) % 360
     else:
         angle = np.radians(out["wind_direction"])
         out["wind_u"], out["wind_v"] = -out["wind_speed"] * np.sin(angle), -out["wind_speed"] * np.cos(angle)
-    if "relative_humidity" not in out:
+    if "relative_humidity" not in out and "dew_point" in out:
         out["relative_humidity"] = relative_humidity(out["temperature"], out["dew_point"])
-    if "dew_point" not in out:
+    if "dew_point" not in out and "relative_humidity" in out:
         out["dew_point"] = dew_point(out["temperature"], out["relative_humidity"])
-    if "shortwave_radiation" not in out:
+    if "shortwave_radiation" not in out and "direct_radiation" in out:
         out["shortwave_radiation"] = out["direct_radiation"] + out["diffuse_radiation"]
     out = out[[name for name in UNITS if name in out]]
     for name in out.data_vars:

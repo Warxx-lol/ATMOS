@@ -2,8 +2,8 @@
 
 Regional weather prediction for Eastern Slovakia (Košice and Prešov regions).
 
-**Status: Phase I, data infrastructure.** ATMOS archives real forecasts from four
-numerical models and historical station measurements. It does not issue forecasts yet.
+**Status: Phase I, data infrastructure.** ATMOS archives real forecasts from five
+numerical models, station measurements and radar. It does not issue forecasts yet.
 
 ## Setup
 
@@ -21,14 +21,17 @@ python main.py grid                       # 2.5 km grid, region mask, terrain
 python main.py check-geometry             # do model cells sit on the right terrain?
 python main.py fetch                      # newest run of every model
 python main.py fetch --days 90            # backfill everything still online
+python main.py stations --days 29         # SHMÚ 1-minute stations, last month
+python main.py radar --product pac01      # radar composites (zmax, cappi2km, etop, pac01)
 python main.py observations --year 2024 --year 2025
 python main.py load                       # into PostgreSQL; safe to repeat
 python -m pytest
 ```
 
-Run `fetch --days 2` on a schedule (every 3 hours is enough): sources delete
-individual runs after about 94 days, and they cannot be recovered afterwards.
-Expect roughly 40 MB per day for all four models.
+**Start archiving early.** Run `fetch --days 2` and `stations --days 2` on a schedule
+(every 3 hours is enough). SHMÚ deletes its data after about 30 days and Open-Meteo
+deletes individual runs after about 94; neither can be recovered afterwards. Nothing
+schedules this yet. Models need roughly 90 MB per day, each radar product 60-160 MB.
 
 ## Layout
 

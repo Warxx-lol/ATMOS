@@ -14,9 +14,13 @@ grid:
 forecast:
   horizon_hours: 72
 
-# Model runs read from the public bucket https://openmeteo.s3.amazonaws.com
+# Without `provider`, runs come from the bucket https://openmeteo.s3.amazonaws.com
 # geometry: how to turn array indices into coordinates (acquisition/geometry.py)
 models:
+  shmu_aladin:
+    provider: shmu              # opendata.shmu.sk, GRIB2
+    label: "ALADIN 4.5 km (SHMU)"
+    resolution_km: 4.5
   chmi_aladin_central_europe_2km:
     label: "ALADIN 2.3 km (CHMI, not SHMU)"
     geometry: lcc

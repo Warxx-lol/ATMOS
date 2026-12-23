@@ -44,6 +44,7 @@ def _null(value):
 
 def load_observations(connection, frame, source):
     columns = ["station_id", "timestamp", "source", "qc_flags", *OBSERVED]
+    frame = frame.reindex(columns=[c for c in columns if c != "source"])
     rows = ([r["station_id"], r["timestamp"].to_pydatetime(), source, r["qc_flags"],
              *(_null(r[c]) for c in OBSERVED)] for r in frame.to_dict("records"))
     with connection.transaction():
