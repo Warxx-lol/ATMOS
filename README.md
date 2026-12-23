@@ -31,7 +31,7 @@ python -m pytest
 **Start archiving early.** Run `fetch --days 2` and `stations --days 2` on a schedule
 (every 3 hours is enough). SHMÚ deletes its data after about 30 days and Open-Meteo
 deletes individual runs after about 94; neither can be recovered afterwards. Nothing
-schedules this yet. Models need roughly 90 MB per day, each radar product 60-160 MB.
+schedules this yet. Models and stations need roughly 100 MB per day, each radar product 60-160 MB.
 
 ## Layout
 

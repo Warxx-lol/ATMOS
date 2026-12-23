@@ -23,12 +23,12 @@ Includes gusts, which NOAA lacks. This is the only source that overlaps the arch
 
 - **Times are UTC, although the metadata says CET ("SEC").** The radiation-weighted middle
   of 22 December was 10:46; solar noon there is about 10:41 UTC.
-- Prešov (11955) is missing. About 15 more stations lie in the 119xx range but the server gives no
+- Prešov (11955) is missing. About 30 more stations (11931-11995, some outside the region) report, but the server gives no
   coordinates, so they are archived and not used. **Coordinates for these are needed.**
 - Košice airport and Lomnický štít have no visibility; Lomnický štít has no rain gauge.
 
 **ALADIN 4.5 km** (`weather/nwp/aladin`): GRIB2, 4 runs a day, hourly, 72 h (102 h at 00Z),
-published about 3.4-4.6 h after initialisation (four runs seen). Terrain correlation 0.987.
+published 3.1-6.7 h after initialisation (15 runs seen). Terrain correlation 0.987.
 
 - **Rain is hourly in mm.** The metadata says accumulated since the start and the file says metres.
   Values fall between steps, which an accumulation cannot do, and only mm is physically plausible.
